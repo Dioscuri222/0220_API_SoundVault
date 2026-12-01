@@ -5,6 +5,7 @@ require('dotenv').config();
 const authRoutes = require('./src/routes/authRoutes');
 const brandRoutes = require('./src/routes/brandRoutes');
 const listingRoutes = require('./src/routes/listingRoutes');
+const offerRoutes = require('./routes/offerRoutes');
 
 const app = express();
 app.use(cors());
