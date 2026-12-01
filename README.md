@@ -11,6 +11,7 @@ Backend REST API untuk aplikasi **SoundVault** (Bursa Personal Audio & IEM) meng
 
 ### Minggu 12 (1 Desember 2026)
 - **Pemisahan Repositori & Konfigurasi `.gitignore`** ( `5c7b324` ): Memisahkan `soundvault-api` dari repositori monorepo ke repositori mandiri `0220_API_SoundVault` dengan riwayat commit utuh serta menambahkan `.gitignore` untuk mengabaikan `node_modules/`, `.env`, dan `.DS_Store`.
+- **Modul API Penawaran & Negosiasi Harga (`/api/offers`)** ( `ca08ead`, `fb85921`, `a47af67`, `361023a` ): Mengimplementasikan `offerController.js` (pengajuan `NEGO` & `DIRECT_BUY`, daftar penawaran `outgoing`/`incoming` dengan JOIN dan filter, respon penjual dengan transaksi atomik `BEGIN/COMMIT/ROLLBACK` + `FOR UPDATE`, pembatalan pembeli, dan penyelesaian transaksi), `offerRoutes.js` dengan `verifyToken`, serta pendaftaran rute `/api/offers` di `server.js`.
 
 ### Minggu 11 (23 November 2026)
 - **Controller Listing Audio & Pencarian Multi-Filter** ( `9a03332`, `5a6f7dd`, `895352b`, `0dfe6bc`, `8c74461` ): Membuat `listingController.js` beserta konstanta validasi kategori, kondisi, dan status, query SQL `JOIN` (`audio_brands` dan `users`), implementasi pencarian multi-filter pada `getAllListings`, detail produk pada `getListingById`, serta `createListing`, `updateListing`, dan `deleteListing` dengan validasi dan kontrol kepemilikan (*ownership control*).
